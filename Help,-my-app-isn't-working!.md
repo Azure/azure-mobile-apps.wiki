@@ -83,6 +83,9 @@ If you're using an iOS simulator, you can't run your server on the same machine 
 
 For an iOS simulator, follow the guide [Configure Fiddler for Mac](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForMac), since the simulator inherits network settings from the host Mac. If you're using an iOS device, see [Capture Traffic from iOS Device](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForiOS). For Android, see [Configure Fiddler for Android](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForAndroid).
 
+##If all else fails
+
+If none of the above steps help you track down the problem, feel free to ask for help!  Post a question on either [StackOverflow](http://stackoverflow.com/questions/tagged/azure-mobile-services) or [MSDN Forums](https://social.msdn.microsoft.com/forums/azure/en-US/home?forum=azuremobile) and a member of the product team will answer it within a few days.
 <!-- URLs -->
 
 [Fiddler]: http://www.telerik.com/fiddler

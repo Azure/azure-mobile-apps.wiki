@@ -34,9 +34,7 @@ You should also enable breaking on exceptions in your client app. If you're usin
 
 Once you know what requests are being sent from your client, you can debug the request itself using a REST client such as [Fiddler] or [Postman].
 
-On Azure Mobile Apps, there's now a required header that specifies that you're using a Mobile Apps client. (See [Client and server versioning in Mobile Apps and Mobile Services](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-client-and-server-versioning/) for more details.)
-
-Just add the header `ZUMO-API-VERSION` with a value of `2.0.0` in your request.
+On Azure Mobile Apps, there's now a required header that specifies that you're using a Mobile Apps client. (See [Client and server versioning in Mobile Apps and Mobile Services](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-client-and-server-versioning/) for more details.) Just add the header `ZUMO-API-VERSION` with a value of `2.0.0` in your request.
 
 For instance, to see all items in the default Todo table that is in the Mobile Apps quickstart, you would do:
 

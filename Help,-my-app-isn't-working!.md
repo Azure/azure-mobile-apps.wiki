@@ -2,7 +2,7 @@ We often see questions on StackOverflow and MSDN forums that start with that ver
 
 First, we recommend that you either use [Fiddler] to capture traffic to your mobile app (more on that below), or use a simple logging handler in your client to log all outgoing requests. You can then try that request by itself in a REST client like [Fiddler] or [Postman] and see exactly what's happening.
 
-##Managed client (Xamarin, Windows)
+##Log outgoing requests in managed client (Xamarin, Windows)
 
 Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L63) that logs all outgoing requests and responses. Use it when you create your `MobileServicesClient` object:
 
@@ -10,7 +10,7 @@ Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-s
 
 If you're using offline sync and suspect there is a problem with your local store, use [MobileServiceSQLiteStoreWithLogging](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L12) instead of the usual `MobileServiceSQLiteStore`.
 
-##iOS native client
+##Log outgoing requests in iOS native client
 
 To log requests in iOS, use an `MSFilter` to customize the requests sent by the `MSClient` object. Here's a [sample LoggingFilter for iOS](https://gist.github.com/lindydonna/b2585d0d170dbc6d409ac85bebc03b0c).
 
@@ -22,7 +22,7 @@ LoggingFilter *filter = [[LoggingFilter alloc] init];
 client = [client clientWithFilter:filter];
 ```
 
-##Android
+##Log outgoing requests in Android
 
 Coming soon.
 

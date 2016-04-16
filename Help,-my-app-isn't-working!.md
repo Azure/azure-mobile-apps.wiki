@@ -67,13 +67,17 @@ To see streaming logs as you have failed requests, turn on streaming logs for yo
 
 To view the logs, go to **Tools** -> **Log Stream**. Alternatively, you can go to your Kudu site from **Tools** -> **Kudu**. Kudu will also show you detailed information about your site, such as environment variables and running processes.
 
-##Remote debugging
+##Remote debugging (.NET server SDK)
 
 If logging doesn't help isolate the source of the problem, you can attach a debugger to your service. This is not recommended for production services, since it has a big impact on site performance.
 
 First, try reproducing the problem when running the service locally in IIS Express. Make sure your connection strings in your web.config match what you have in the Azure portal. If you are running your mobile client on a different machine than your IIS Express instance, see instructions below on how to use Fiddler to open up your service on your network.  
 
 If the problem doesn't reproduce locally, you can remote debug your service. First, redeploy your site using a Debug build, so that the symbols are present. Then, in Visual Studio right-click on your site in Cloud Explorer or Server Explorer, and select **Attach Debugger**. When you have finished debugging, use the debugger stop button to detach the debugger. For more on remote debugging, see [Troubleshoot an app in Azure App Service using Visual Studio](https://azure.microsoft.com/en-us/documentation/articles/web-sites-dotnet-troubleshoot-visual-studio/). 
+
+##Remote debugging (Node.JS)
+
+Check out this great blog post: [Debug Node.JS Azure Mobile Apps with Node Inspector](https://blogs.msdn.microsoft.com/waws/2016/04/07/debug-node-js-azure-mobile-apps-with-node-inspector/).
 
 ##Using Fiddler to serve requests from your local Windows box
 

@@ -16,16 +16,53 @@ To log requests in iOS, use an `MSFilter` to customize the requests sent by the 
 
 To use, add it to your `MSClient` object as follows:
 
-```
+```objc
 MSClient *client = [MSClient clientWithApplicationURLString:YOURURL];
 LoggingFilter *filter = [[LoggingFilter alloc] init];
 client = [client clientWithFilter:filter];
 ```
 
 ##Log outgoing requests in Android
+```java
+MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this).withFilter(
+    new ServiceFilter() {
+        @Override
+        public ListenableFuture<ServiceFilterResponse> handleRequest(ServiceFilterRequest request, NextServiceFilterCallback nextServiceFilter) {
 
-Coming soon.
+            // Get the request contents
+            String url = request.getUrl();
+            String content = request.getContent();
 
+            if (url != null) {
+                Log.d("Request URL:", url);
+            }
+
+            if (content != null) {
+                Log.d("Request Content:", content);
+            }
+
+            // Execute the next service filter in the chain
+            ListenableFuture<ServiceFilterResponse> responseFuture = nextServiceFilter.onNext(request);
+
+            Futures.addCallback(responseFuture, new FutureCallback<ServiceFilterResponse>() {
+                @Override
+                public void onFailure(Throwable exception) {
+                    Log.d("Exception:", exception.getMessage());
+                }
+
+                @Override
+                public void onSuccess(ServiceFilterResponse response) {
+                    if (response != null && response.getContent() != null) {
+                        Log.d("Response Content:", response.getContent());
+                    }
+                }
+            });
+
+            return responseFuture;
+        }
+    }
+);
+```
 ##Exceptions in the debugger
 
 You should also enable breaking on exceptions in your client app. If you're using Visual Studio, turn on the exception assistant in **Tools** -> **Options** -> **Debugging** -> **General** -> **Enable the exception assistant**. You may also want to turn on first-chance exceptions in the Exceptions debug window (press Ctrl+Alt+E while debugging), or put a breakpoint on the line(s) of code that are causing errors.

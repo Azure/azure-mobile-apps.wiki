@@ -6,7 +6,9 @@ First, we recommend that you either use [Fiddler] to capture traffic to your mob
 
 Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L63) that logs all outgoing requests and responses. Use it when you create your `MobileServicesClient` object:
 
-`client = new MobileServiceClient(YOURURL, new LoggingHandler(true));`
+```csharp
+client = new MobileServiceClient(YOURURL, new LoggingHandler(true));
+```
 
 If you're using offline sync and suspect there is a problem with your local store, use [MobileServiceSQLiteStoreWithLogging](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L12) instead of the usual `MobileServiceSQLiteStore`.
 
@@ -88,7 +90,7 @@ If you are using authentication, you can use the same authentication token that 
 
 By default, IIS hides full error details for ASP.NET sites. To turn on logs in the response, including the stack trace, add the following to your Web.config:
 
-```
+```xml
 <configuration>
   <system.web>
     <customErrors mode="Off" />

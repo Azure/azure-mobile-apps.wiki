@@ -102,9 +102,11 @@ By default, IIS hides full error details for ASP.NET sites. To turn on logs in t
 </configuration> 
 ```
 
-To see streaming logs as you have failed requests, turn on streaming logs for your mobile backend. In the Azure portal, go to **Settings** -> **Diagnostic Logs** and turn on **Applicationg Logging (Filesystem)**. Note that this setting turns itself off after 12 hours to minimize the effect on site performance.
+To see streaming logs as you have failed requests, turn on streaming logs for your mobile backend. In the Azure portal, go to **Settings** -> **Diagnostic Logs** and turn on **Applicationg Logging (Filesystem)**. Note that this setting turns itself off after 12 hours to minimize the effect on site performance. 
 
 To view the logs, go to **Tools** -> **Log Stream**. Alternatively, you can go to your Kudu site from **Tools** -> **Kudu**. Kudu will also show you detailed information about your site, such as environment variables and running processes.
+
+To learn more about logging options, see [Enable diagnostics logging for web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-enable-diagnostic-log/).
 
 ##Remote debugging (.NET server SDK)
 

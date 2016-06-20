@@ -50,12 +50,14 @@ client = [client clientWithFilter:filter];
 ```
 
 ###Android client
+
+On Android, use the `withFilter` on the `MobileServiceClient` object:
+
 ```java
 MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this).withFilter(
     new ServiceFilter() {
         @Override
         public ListenableFuture<ServiceFilterResponse> handleRequest(ServiceFilterRequest request, NextServiceFilterCallback nextServiceFilter) {
-
             // Get the request contents
             String url = request.getUrl();
             String content = request.getContent();

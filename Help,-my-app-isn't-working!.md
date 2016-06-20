@@ -2,7 +2,9 @@ We often see questions on StackOverflow and MSDN forums that start with that ver
 
 First, we recommend that you either use [Fiddler] to capture traffic to your mobile app (more on that below), or use a simple logging handler in your client to log all outgoing requests. You can then try that request by itself in a REST client like [Fiddler] or [Postman] and see exactly what's happening.
 
-##Log outgoing requests in managed client (Xamarin, Windows)
+##Log outgoing requests in your mobile client 
+
+### Managed client (Xamarin, Windows)
 
 Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L63) that logs all outgoing requests and responses. Use it when you create your `MobileServicesClient` object:
 
@@ -12,9 +14,32 @@ client = new MobileServiceClient(YOURURL, new LoggingHandler(true));
 
 If you're using offline sync and suspect there is a problem with your local store, use [MobileServiceSQLiteStoreWithLogging](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L12) instead of the usual `MobileServiceSQLiteStore`.
 
-##Log outgoing requests in iOS native client
+###iOS native client
 
-To log requests in iOS, use an `MSFilter` to customize the requests sent by the `MSClient` object. Here's a [sample LoggingFilter for iOS](https://gist.github.com/lindydonna/b2585d0d170dbc6d409ac85bebc03b0c).
+To log requests in iOS, use an `MSFilter` to customize the requests sent by the `MSClient` object.
+
+####Swift example
+
+```swift
+class CustomFilter: NSObject, MSFilter {
+ 
+    func handleRequest(request: NSURLRequest, next: MSFilterNextBlock, response: MSFilterResponseBlock) {
+        // log the request here
+ 
+        // Invoke next filter
+        next(request, response)
+    }
+}
+```
+ 
+Add to your `MSClient` object as follows:
+```swift
+let client = MSClient(applicationURLString: "https://xxx.azurewebsites.net").clientWithFilter(CustomFilter())
+```
+
+####Objective-C example
+
+Here's a [sample Obj-C LoggingFilter](https://gist.github.com/lindydonna/b2585d0d170dbc6d409ac85bebc03b0c).
 
 To use, add it to your `MSClient` object as follows:
 
@@ -24,7 +49,7 @@ LoggingFilter *filter = [[LoggingFilter alloc] init];
 client = [client clientWithFilter:filter];
 ```
 
-##Log outgoing requests in Android
+###Android client
 ```java
 MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this).withFilter(
     new ServiceFilter() {
@@ -65,6 +90,26 @@ MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this
     }
 );
 ```
+
+###JavaScript & Apache Cordova client
+
+The JavaScript client (and hence the Apache Cordova implementation) also uses a filter, which is just a function that the request gets passed through.
+
+```javascript
+function filter(request, next, callback) {
+    // Do any pre-request requirements here
+    console.log('request = ', request);                     // Example: Logging
+    request.headers['X-Custom-Header'] = "Header Value";    // Example: Adding a custom header
+     
+    next(request, callback);
+}
+```
+ 
+Your client initialization looks like this:
+```javascript
+var client = new WindowsAzure.MobileServiceClient("https://xxx.azurewebsites.net").withFilter(filter);
+```
+
 ##Exceptions in the debugger
 
 You should also enable breaking on exceptions in your client app. If you're using Visual Studio, turn on the exception assistant in **Tools** -> **Options** -> **Debugging** -> **General** -> **Enable the exception assistant**. You may also want to turn on first-chance exceptions in the Exceptions debug window (press Ctrl+Alt+E while debugging), or put a breakpoint on the line(s) of code that are causing errors.

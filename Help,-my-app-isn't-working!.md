@@ -112,7 +112,7 @@ Your client initialization looks like this:
 var client = new WindowsAzure.MobileServiceClient("https://xxx.azurewebsites.net").withFilter(filter);
 ```
 
-###I'm the .NET Server SDK and Entity Framework and the database is not created
+##The server database is not created (.NET Server SDK with Entity Framework)
 
 The .NET Server SDK uses Entity Framework Code First with a database initializer that creates the database if it doesn't exist. By default, Code First creates the database (and seeds it with the optional `Seed` method) when the database is first accessed. So, just deploying a server project will not create the database for you--you have to first send a request. You can do this by either using a quickstart client app or by using a REST client (see below).
 

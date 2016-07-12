@@ -112,6 +112,15 @@ Your client initialization looks like this:
 var client = new WindowsAzure.MobileServiceClient("https://xxx.azurewebsites.net").withFilter(filter);
 ```
 
+###I'm the .NET Server SDK and Entity Framework and the database is not created
+
+The .NET Server SDK uses Entity Framework Code First with a database initializer that creates the database if it doesn't exist. By default, Code First creates the database (and seeds it with the optional `Seed` method) when the database is first accessed. So, just deploying a server project will not create the database for you--you have to first send a request. You can do this by either using a quickstart client app or by using a REST client (see below).
+
+To learn more, see:
+- [Entity Framework “Code First” not seeding or creating databases - no errors](http://stackoverflow.com/questions/7016049/entity-framework-code-first-not-seeding-or-creating-databases-no-errors)
+- [Why is the seed method not being called?](http://stackoverflow.com/questions/30318357/why-is-the-seed-method-not-being-called)
+- [Database.Initialize Method](https://msdn.microsoft.com/en-us/library/system.data.entity.database.initialize(v=vs.103).aspx)
+
 ##Exceptions in the debugger
 
 You should also enable breaking on exceptions in your client app. If you're using Visual Studio, turn on the exception assistant in **Tools** -> **Options** -> **Debugging** -> **General** -> **Enable the exception assistant**. You may also want to turn on first-chance exceptions in the Exceptions debug window (press Ctrl+Alt+E while debugging), or put a breakpoint on the line(s) of code that are causing errors.

@@ -162,7 +162,7 @@ You should also add the following in your Startup configuration:
 
     config.IncludeErrorDetailPolicy = IncludeErrorDetailPolicy.Always
 
-To see streaming logs as you have failed requests, turn on streaming logs for your mobile backend. In the Azure portal, go to **Settings** -> **Diagnostic Logs** and turn on **Applicationg Logging (Filesystem)**. Note that this setting turns itself off after 12 hours to minimize the effect on site performance. 
+To see streaming logs as you have failed requests, turn on streaming logs for your mobile backend. In the Azure portal, go to **Settings** -> **Diagnostic Logs** and turn on **Application Logging (Filesystem)**. Note that this setting turns itself off after 12 hours to minimize the effect on site performance. 
 
 To view the logs, go to **Tools** -> **Log Stream**. Alternatively, you can go to your Kudu site from **Tools** -> **Kudu**. Kudu will also show you detailed information about your site, such as environment variables and running processes.
 

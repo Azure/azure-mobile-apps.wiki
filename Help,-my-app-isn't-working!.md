@@ -2,7 +2,7 @@ We often see questions on StackOverflow and MSDN forums that start with that ver
 
 First, we recommend that you either use [Fiddler] to capture traffic to your mobile app (more on that below), or use a simple logging handler in your client to log all outgoing requests. You can then try that request by itself in a REST client like [Fiddler] or [Postman] and see exactly what's happening.
 
-##Log outgoing requests in your mobile client 
+## Log outgoing requests in your mobile client 
 
 ### Managed client (Xamarin, Windows)
 
@@ -14,11 +14,11 @@ client = new MobileServiceClient(YOURURL, new LoggingHandler(true));
 
 If you're using offline sync and suspect there is a problem with your local store, use [MobileServiceSQLiteStoreWithLogging](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L12) instead of the usual `MobileServiceSQLiteStore`.
 
-###iOS native client
+### iOS native client
 
 To log requests in iOS, use an `MSFilter` to customize the requests sent by the `MSClient` object.
 
-####Swift example
+#### Swift example
 
 ```swift
 class CustomFilter: NSObject, MSFilter {
@@ -37,7 +37,7 @@ Add to your `MSClient` object as follows:
 let client = MSClient(applicationURLString: "https://xxx.azurewebsites.net").clientWithFilter(CustomFilter())
 ```
 
-####Objective-C example
+#### Objective-C example
 
 Here's a [sample Obj-C LoggingFilter](https://gist.github.com/lindydonna/b2585d0d170dbc6d409ac85bebc03b0c).
 
@@ -49,7 +49,7 @@ LoggingFilter *filter = [[LoggingFilter alloc] init];
 client = [client clientWithFilter:filter];
 ```
 
-###Android client
+### Android client
 
 On Android, use the `withFilter` on the `MobileServiceClient` object:
 
@@ -93,7 +93,7 @@ MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this
 );
 ```
 
-###JavaScript & Apache Cordova client
+### JavaScript & Apache Cordova client
 
 The JavaScript client (and hence the Apache Cordova implementation) also uses a filter, which is just a function that the request gets passed through.
 
@@ -112,7 +112,7 @@ Your client initialization looks like this:
 var client = new WindowsAzure.MobileServiceClient("https://xxx.azurewebsites.net").withFilter(filter);
 ```
 
-##The server database is not created (.NET Server SDK with Entity Framework)
+## The server database is not created (.NET Server SDK with Entity Framework)
 
 The .NET Server SDK uses Entity Framework Code First with a database initializer that creates the database if it doesn't exist. By default, Code First creates the database (and seeds it with the optional `Seed` method) when the database is first accessed. So, just deploying a server project will not create the database for you--you have to first send a request. You can do this by either using a quickstart client app or by using a REST client (see below).
 
@@ -121,11 +121,11 @@ To learn more, see:
 - [Why is the seed method not being called?](http://stackoverflow.com/questions/30318357/why-is-the-seed-method-not-being-called)
 - [Database.Initialize Method](https://msdn.microsoft.com/en-us/library/system.data.entity.database.initialize(v=vs.103).aspx)
 
-##Exceptions in the debugger
+## Exceptions in the debugger
 
 You should also enable breaking on exceptions in your client app. If you're using Visual Studio, turn on the exception assistant in **Tools** -> **Options** -> **Debugging** -> **General** -> **Enable the exception assistant**. You may also want to turn on first-chance exceptions in the Exceptions debug window (press Ctrl+Alt+E while debugging), or put a breakpoint on the line(s) of code that are causing errors.
 
-##Using a REST client to test your service
+## Using a REST client to test your service
 
 Once you know what requests are being sent from your client, you can debug the request itself using a REST client such as [Fiddler] or [Postman].
 
@@ -142,7 +142,7 @@ If you get a 500 error, then you know the problem is in your backend code. The n
 
 If you are using authentication, you can use the same authentication token that your mobile client sent. Look for the header `X-ZUMO-AUTH` and use the same header and value in your REST client request.
 
-##Server-side logging 
+## Server-side logging 
 
 By default, IIS hides full error details for ASP.NET sites. To turn on logs in the response, including the stack trace, add the following to your Web.config:
 
@@ -168,7 +168,7 @@ To view the logs, go to **Tools** -> **Log Stream**. Alternatively, you can go t
 
 To learn more about logging options, see [Enable diagnostics logging for web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-enable-diagnostic-log/).
 
-##Remote debugging (.NET server SDK)
+## Remote debugging (.NET server SDK)
 
 If logging doesn't help isolate the source of the problem, you can attach a debugger to your service. This is not recommended for production services, since it has a big impact on site performance.
 
@@ -176,17 +176,17 @@ First, try reproducing the problem when running the service locally in IIS Expre
 
 If the problem doesn't reproduce locally, you can remote debug your service. First, redeploy your site using a Debug build, so that the symbols are present. Then, in Visual Studio right-click on your site in Cloud Explorer or Server Explorer, and select **Attach Debugger**. When you have finished debugging, use the debugger stop button to detach the debugger. For more on remote debugging, see [Troubleshoot an app in Azure App Service using Visual Studio](https://azure.microsoft.com/en-us/documentation/articles/web-sites-dotnet-troubleshoot-visual-studio/). 
 
-##Remote debugging (Node.JS)
+## Remote debugging (Node.JS)
 
 Check out this great blog post: [Debug Node.JS Azure Mobile Apps with Node Inspector](https://blogs.msdn.microsoft.com/waws/2016/04/07/debug-node-js-azure-mobile-apps-with-node-inspector/).
 
-##Using Fiddler to serve requests from your local Windows box
+## Using Fiddler to serve requests from your local Windows box
 
 If you're using an iOS simulator, you can't run your server on the same machine as your mobile client. By default, IIS Express does not open ports that can be accessed by other machines, but you can use Fiddler to allow these requests.
 
 For an iOS simulator, follow the guide [Configure Fiddler for Mac](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForMac), since the simulator inherits network settings from the host Mac. If you're using an iOS device, see [Capture Traffic from iOS Device](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForiOS). For Android, see [Configure Fiddler for Android](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForAndroid).
 
-##If all else fails
+## If all else fails
 
 If none of the above steps help you track down the problem, feel free to ask for help!  Post a question on either [StackOverflow](http://stackoverflow.com/questions/tagged/azure-mobile-services) or [MSDN Forums](https://social.msdn.microsoft.com/forums/azure/en-US/home?forum=azuremobile) and a member of the product team will answer it within a few days.
 <!-- URLs -->

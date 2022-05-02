@@ -1,4 +1,4 @@
-This page covers v5.0 and later of the NuGet packages.
+This page covers v5.0 and later of the NuGet packages.  Note that links, in particular, are unlikely to work in this document.
 
 # How to use the Azure Mobile Apps client library for .NET
 

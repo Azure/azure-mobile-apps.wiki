@@ -8,7 +8,7 @@ This guide shows you how to perform common scenarios using the .NET client libra
 
 The .NET client library supports .NET Standard 2.0 and the following platforms:
 
-* Xamarin.Android from API level 19 up to API level 301.
+* Xamarin.Android from API level 19 up to API level 31.
 * Xamarin.iOS version 8.0 through 15.4.
 * Universal Windows Platform builds 16299 and above.
 * Windows Presentation Framework (WPF).

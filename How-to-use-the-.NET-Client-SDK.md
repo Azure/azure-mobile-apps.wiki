@@ -453,6 +453,21 @@ The SDK performs an implicit `PushAsync()` before pulling records.
 
 Conflict handling happens on a `PullAsync()` method.  Handle conflicts in the same way as online tables.  The conflict is produced when `PullAsync()` is called instead of during the insert, update, or delete. If multiple conflicts happen, they are bundled into a single `PushFailedException`.  Handle each failure separately.
 
+### Pushing changes for all tables
+
+To push all changes to the remote server, use:
+
+``` csharp
+await client.PushTablesAsync();
+```
+
+To push changes for a subset of tables, provide an `IEnumerable<string>` to the `PushTablesAsync()` method:
+
+``` csharp
+var tablesToPush = new string[] { "TodoItem", "Notes" };
+await client.PushTables(tablesToPush);
+```
+
 ## <a id="authentication"></a>Authenticate users
 
 Azure Mobile Apps allows you to generate an authentication provider for handling authentication calls.  Specify the authentication provider when constructing the service client:

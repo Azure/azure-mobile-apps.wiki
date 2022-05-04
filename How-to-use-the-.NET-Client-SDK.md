@@ -227,7 +227,7 @@ navigate between pages.
 All the functions described so far are additive, so we can keep chaining them. Each chained call affects more of the query. One more example:
 
 ```csharp
-MobileServiceTableQuery<TodoItem> query = todoTable
+TableQuery<TodoItem> query = todoTable
                 .Where(todoItem => todoItem.Complete == false)
                 .Select(todoItem => todoItem.Text)
                 .Skip(3).
@@ -326,7 +326,7 @@ private async Task ResolveConflict(TodoItem localItem, TodoItem serverItem)
     localBtn.Invoked = async (IUICommand command) =>
     {
         // To resolve the conflict, update the version of the item being committed. Otherwise, you will keep
-        // catching a MobileServicePreConditionFailedException.
+        // catching a DatasyncConflictException.
         localItem.Version = serverItem.Version;
 
         // Updating recursively here just in case another change happened while the user was making a decision
@@ -408,7 +408,7 @@ public async Task SyncAsync()
             await offlineTable.PullItemsAsync("", options);
         }
     }
-    catch (MobileServicePushFailedException exc)
+    catch (PushFailedException exc)
     {
         if (exc.PushResult != null)
         {
@@ -417,12 +417,12 @@ public async Task SyncAsync()
     }
 
     // Simple error/conflict handling. A real application would handle the various errors like network conditions,
-    // server conflicts and others via the IMobileServiceSyncHandler.
+    // server conflicts and others via the ISyncHandler.
     if (syncErrors != null)
     {
         foreach (var error in syncErrors)
         {
-            if (error.OperationKind == MobileServiceTableOperationKind.Update && error.Result != null)
+            if (error.OperationKind == TableOperationKind.Update && error.Result != null)
             {
                 //Update failed, reverting to server's copy.
                 await error.CancelAndUpdateItemAsync(error.Result);

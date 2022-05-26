@@ -6,110 +6,14 @@ First, we recommend that you either use [Fiddler] to capture traffic to your mob
 
 ### Managed client (Xamarin, Windows)
 
-Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L63) that logs all outgoing requests and responses. Use it when you create your `MobileServicesClient` object:
+Here's a [sample HTTP delegating handler](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L63) that logs all outgoing requests and responses. Use it when you create your `DatasyncClient` object:
 
 ```csharp
-client = new MobileServiceClient(YOURURL, new LoggingHandler(true));
-```
-
-If you're using offline sync and suspect there is a problem with your local store, use [MobileServiceSQLiteStoreWithLogging](https://github.com/Azure-Samples/app-service-mobile-dotnet-todo-list-files/blob/master/src/client/MobileAppsFilesSample/Helpers/LoggingHandler.cs#L12) instead of the usual `MobileServiceSQLiteStore`.
-
-### iOS native client
-
-To log requests in iOS, use an `MSFilter` to customize the requests sent by the `MSClient` object.
-
-#### Swift example
-
-```swift
-class CustomFilter: NSObject, MSFilter {
- 
-    func handleRequest(request: NSURLRequest, next: MSFilterNextBlock, response: MSFilterResponseBlock) {
-        // log the request here
- 
-        // Invoke next filter
-        next(request, response)
-    }
-}
-```
- 
-Add to your `MSClient` object as follows:
-```swift
-let client = MSClient(applicationURLString: "https://xxx.azurewebsites.net").clientWithFilter(CustomFilter())
-```
-
-#### Objective-C example
-
-Here's a [sample Obj-C LoggingFilter](https://gist.github.com/lindydonna/b2585d0d170dbc6d409ac85bebc03b0c).
-
-To use, add it to your `MSClient` object as follows:
-
-```objc
-MSClient *client = [MSClient clientWithApplicationURLString:YOURURL];
-LoggingFilter *filter = [[LoggingFilter alloc] init];
-client = [client clientWithFilter:filter];
-```
-
-### Android client
-
-On Android, use the `withFilter` on the `MobileServiceClient` object:
-
-```java
-MobileServiceClient mobileServiceClient = new MobileServiceClient("YOURURL",this).withFilter(
-    new ServiceFilter() {
-        @Override
-        public ListenableFuture<ServiceFilterResponse> handleRequest(ServiceFilterRequest request, NextServiceFilterCallback nextServiceFilter) {
-            // Get the request contents
-            String url = request.getUrl();
-            String content = request.getContent();
-
-            if (url != null) {
-                Log.d("Request URL:", url);
-            }
-
-            if (content != null) {
-                Log.d("Request Content:", content);
-            }
-
-            // Execute the next service filter in the chain
-            ListenableFuture<ServiceFilterResponse> responseFuture = nextServiceFilter.onNext(request);
-
-            Futures.addCallback(responseFuture, new FutureCallback<ServiceFilterResponse>() {
-                @Override
-                public void onFailure(Throwable exception) {
-                    Log.d("Exception:", exception.getMessage());
-                }
-
-                @Override
-                public void onSuccess(ServiceFilterResponse response) {
-                    if (response != null && response.getContent() != null) {
-                        Log.d("Response Content:", response.getContent());
-                    }
-                }
-            });
-
-            return responseFuture;
-        }
-    }
-);
-```
-
-### JavaScript & Apache Cordova client
-
-The JavaScript client (and hence the Apache Cordova implementation) also uses a filter, which is just a function that the request gets passed through.
-
-```javascript
-function filter(request, next, callback) {
-    // Do any pre-request requirements here
-    console.log('request = ', request);                     // Example: Logging
-    request.headers['X-Custom-Header'] = "Header Value";    // Example: Adding a custom header
-     
-    next(request, callback);
-}
-```
- 
-Your client initialization looks like this:
-```javascript
-var client = new WindowsAzure.MobileServiceClient("https://xxx.azurewebsites.net").withFilter(filter);
+var options = new DatasyncClientOptions 
+{
+  HttpPipeline = new HttpMessageHandler[] { new LoggingHandler(true) }
+};
+client = new DatasyncClient(YOURURL, options);
 ```
 
 ## The server database is not created (.NET Server SDK with Entity Framework)
@@ -128,39 +32,20 @@ You should also enable breaking on exceptions in your client app. If you're usin
 ## Using a REST client to test your service
 
 Once you know what requests are being sent from your client, you can debug the request itself using a REST client such as [Fiddler] or [Postman].
-
-On Azure Mobile Apps, there's now a required header that specifies that you're using a Mobile Apps client. (See [Client and server versioning in Mobile Apps and Mobile Services](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-client-and-server-versioning/) for more details.) Just add the header `ZUMO-API-VERSION` with a value of `2.0.0` in your request.
+Just add the header `ZUMO-API-VERSION` with a value of `3.0.0` in your request.  If using the v4.2.0 libraries, use a `ZUMO-API-VERSION` with the value of `2.0.0`.  The ASP.NET Core Service supports both versions.
 
 For instance, to see all items in the default Todo table that is in the Mobile Apps quickstart, you would do:
 
 ```
 GET https://service.azurewebsites.net/tables/TodoItem
-HEADERS: ZUMO-API-VERSION: 2.0.0 
+ZUMO-API-VERSION: 3.0.0 
 ```
 
 If you get a 500 error, then you know the problem is in your backend code. The next step is to look at server side logs and/or debug your service. 
 
-If you are using authentication, you can use the same authentication token that your mobile client sent. Look for the header `X-ZUMO-AUTH` and use the same header and value in your REST client request.
+If you are using authentication, you can use the same authentication token that your mobile client sent. Look for the header `X-ZUMO-AUTH` or `Authorization` and use the same header and value in your REST client request.
 
-## Server-side logging 
-
-By default, IIS hides full error details for ASP.NET sites. To turn on logs in the response, including the stack trace, add the following to your Web.config:
-
-```xml
-<configuration>
-  <system.web>
-    <customErrors mode="Off" />
-  </system.web>
-
-  <system.webServer>
-    <httpErrors errorMode="Detailed" />
-  </system.webServer>
-</configuration> 
-```
-
-You should also add the following in your Startup configuration:
-
-    config.IncludeErrorDetailPolicy = IncludeErrorDetailPolicy.Always
+## Logging in the backend
 
 To see streaming logs as you have failed requests, turn on streaming logs for your mobile backend. In the Azure portal, go to **Settings** -> **Diagnostic Logs** and turn on **Application Logging (Filesystem)**. Note that this setting turns itself off after 12 hours to minimize the effect on site performance. 
 
@@ -172,13 +57,9 @@ To learn more about logging options, see [Enable diagnostics logging for web app
 
 If logging doesn't help isolate the source of the problem, you can attach a debugger to your service. This is not recommended for production services, since it has a big impact on site performance.
 
-First, try reproducing the problem when running the service locally in IIS Express. Make sure your connection strings in your web.config match what you have in the Azure portal. If you are running your mobile client on a different machine than your IIS Express instance, see instructions below on how to use Fiddler to open up your service on your network.  
+First, try reproducing the problem when running the service locally in IIS Express. Make sure your connection strings in your `appsettings.json` match what you have in the Azure portal. If you are running your mobile client on a different machine than your IIS Express instance, see instructions below on how to use Fiddler to open up your service on your network.  
 
 If the problem doesn't reproduce locally, you can remote debug your service. First, redeploy your site using a Debug build, so that the symbols are present. Then, in Visual Studio right-click on your site in Cloud Explorer or Server Explorer, and select **Attach Debugger**. When you have finished debugging, use the debugger stop button to detach the debugger. For more on remote debugging, see [Troubleshoot an app in Azure App Service using Visual Studio](https://azure.microsoft.com/en-us/documentation/articles/web-sites-dotnet-troubleshoot-visual-studio/). 
-
-## Remote debugging (Node.JS)
-
-Check out this great blog post: [Debug Node.JS Azure Mobile Apps with Node Inspector](https://blogs.msdn.microsoft.com/waws/2016/04/07/debug-node-js-azure-mobile-apps-with-node-inspector/).
 
 ## Using Fiddler to serve requests from your local Windows box
 
@@ -188,7 +69,7 @@ For an iOS simulator, follow the guide [Configure Fiddler for Mac](http://docs.t
 
 ## If all else fails
 
-If none of the above steps help you track down the problem, feel free to ask for help!  Post a question on either [StackOverflow](http://stackoverflow.com/questions/tagged/azure-mobile-services) or [MSDN Forums](https://social.msdn.microsoft.com/forums/azure/en-US/home?forum=azuremobile) and a member of the product team will answer it within a few days.
+If none of the above steps help you track down the problem, feel free to ask for help!  Post a question on either [StackOverflow](http://stackoverflow.com/questions/tagged/azure-mobile-services) or [Discussion Forums](https://github.com/Azure/azure-mobile-apps/discussions) and tap into the group of volunteers who support this product!
 <!-- URLs -->
 
 [Fiddler]: http://www.telerik.com/fiddler

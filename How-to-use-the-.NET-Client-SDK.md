@@ -54,6 +54,7 @@ More details on the authentication provider are given below.
 The following options can be set:
 
 * `HttpPipeline` - an ordered list of [DelegatingHandler] objects used for constructing the HTTP pipeline.
+* `IdGenerator` - a function that returns an ID for a new entity when required.
 * `InstallationId` - a globally unique string for identifying "this" application on "this" device.
 * `OfflineStore` - the offline store to use.
 * `SerializerSettings` - the JSON serializer settings to use.
@@ -62,10 +63,20 @@ The following options can be set:
 When not specified, default values are used for each option.
 
 * `HttpPipeline` - no additional delegating handlers.
+* `IdGenerator` - `Guid.NewGuid().ToString("N")`.
 * `InstallationId` - a generated GUID that is stored on device in between application runs.
 * `OfflineStore` - not set - offline tables are not available.
 * `SerializerSettings` - a default set of serializer settings suitable for communicating with the default service.
 * `UserAgent` - `Datasync/5.0 (/* device information */)` - the device information is replaced by details of the device.
+
+To generate a different type of ID, use `IdGenerator` like this:
+
+``` csharp
+var options = new DataSyncClientOptions
+{
+  IdGenerator = (tableName) => $"{tableName}-{Guid.NewGuid().ToString("D").ToUpper()}"
+};
+```
 
 ## Work with remote tables
 

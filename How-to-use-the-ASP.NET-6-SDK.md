@@ -138,6 +138,37 @@ public class ModelController : TableController<Model>
 }
 ```
 
+### Implementing a LiteDb controller
+
+You can implement a LiteDb controller with on-disk persistent storage.  Add a singleton service for the database in `Program.cs`:
+
+``` csharp
+builder.Services.AddSingleton<LiteDatabase>(
+  new LiteDatabase(builder.Configuration.GetValue<string>("LiteDb:ConnectionString"));
+```
+
+Set up your model as follows:
+
+``` csharp
+public class Model : LiteDbTableData 
+{
+  // Your fields here
+}
+```
+
+You can use any of the BsonMapper attributes supplied with LiteDb.  Create a controller like this:
+
+``` csharp
+[Route("tables/[controller]")]
+public class ModelController : TableController<Model>
+{
+    public MovieController(LiteDatabase db) : base()
+    {
+        Repository = new LiteDbRepository<Model>(db, "models");
+    }
+}
+```
+
 ## Configure table controller options
 
 You can configure certain aspects of the controller using `TableControllerOptions`:
@@ -231,6 +262,12 @@ public class ModelController : TableController<Model>
 ```
 
 If you want to allow both unauthenticated and authenticated access to a table, decorate it with `[AllowAnonymous]` instead of `[Authorize]`.  
+
+## Implementing your own repository
+
+Many situations will be covered by a combination of a standard repository (such as `EntityRepository`) and an access control provider.  When these do not satisfy your needs, you can provide your own repository by implemented the `IRepository<T>` method.  First, create your own `ITableData` implementation, then implement the `IRepository<T>` methods.  For more information, see the [IRepository](https://github.com/Azure/azure-mobile-apps/blob/main/sdk/dotnet/src/Microsoft.AspNetCore.Datasync.Abstractions/Interfaces/IRepository.cs) definition.
+
+Note that you do not need to implement both `AsQueryable()` and `AsQueryableAsync()`.  If your backend data store exposes an `IQueryable` interface, use the former - it will be called transparently.  If you need to do asynchronous operations to retrieve the queryable, use `AsQueryableAsync()` instead.  The `AsQueryable()` method will never be called.
 
 ## Configure logging
 

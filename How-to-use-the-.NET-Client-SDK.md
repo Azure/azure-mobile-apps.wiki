@@ -57,7 +57,9 @@ The following options can be set:
 * `IdGenerator` - a function that returns an ID for a new entity when required.
 * `InstallationId` - a globally unique string for identifying "this" application on "this" device.
 * `OfflineStore` - the offline store to use.
+* `ParallelOperations` - the number of parallel operations that can be used in a push operation (introduced in v5.0.6).
 * `SerializerSettings` - the JSON serializer settings to use.
+* `TableEndpointResolver` - a function that turns a table name into a URI Path for the table.
 * `UserAgent` - the User-Agent header value to use.
 
 When not specified, default values are used for each option.
@@ -66,8 +68,21 @@ When not specified, default values are used for each option.
 * `IdGenerator` - `Guid.NewGuid().ToString("N")`.
 * `InstallationId` - a generated GUID that is stored on device in between application runs.
 * `OfflineStore` - not set - offline tables are not available.
+* `ParallelOperations` - 1 operation (serial).
 * `SerializerSettings` - a default set of serializer settings suitable for communicating with the default service.
+* `TableEndpointResolver` - `/tables/{tableName}`.
 * `UserAgent` - `Datasync/5.0 (/* device information */)` - the device information is replaced by details of the device.
+
+Normally (when `ParallelOperations` is set to 1), queued operations are delivered to the remote service in the order that they were queued, allowing for better resiliency when ordering is important.  If ordering is not important, you can optionally specify that the client use up to 8 threads for these operations.  Most mobile devices allow up to 4 HTTP connections to be used at once, which limits the parallel effect.  You cannot guarantee the order that the queue operations get applied when using more than one thread.
+
+By convention, a table has a HTTP endpoint at the `/tables/{tableName}` path on the server.  You can adjust this as needed by specifying a `TableEndpointResolver`.  For example:
+
+``` csharp
+var options = new DataSyncClientOptions
+{
+  TableEndpointResolver = (tableName) => $"/api/{tableName.ToLowerInvariant()}"
+};
+```
 
 To generate a different type of ID, use `IdGenerator` like this:
 

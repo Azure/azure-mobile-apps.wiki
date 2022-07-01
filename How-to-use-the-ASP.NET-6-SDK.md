@@ -18,6 +18,7 @@ To enable data sync services, you need to add the following NuGet libraries:
 * [Microsoft.AspNetCore.Datasync.EFCore] for Entity Framework Core based tables.
 * [Microsoft.AspNetCore.Datasync.InMemory] for in-memory tables.
 * [Microsoft.AspNetCore.Datasync.LiteDb] for LiteDb-based tables.
+* [Microsoft.AspNetCore.Datasync.Automapper] for translating between a data transfer object (DTO) and entity - use another repository to store the entities.
 
 Modify the `Program.cs` file.  Add the following line under all other service definitions:
 
@@ -330,4 +331,6 @@ The ASP.NET Core edition of the service libraries implements OData v4 for the li
 [Microsoft.AspNetCore.Datasync]: https://www.nuget.org/packages/Microsoft.AspNetCore.Datasync
 [Microsoft.AspNetCore.Datasync.EFCore]: https://www.nuget.org/packages/Microsoft.AspNetCore.Datasync.EFCore
 [Microsoft.AspNetCore.Datasync.InMemory]: https://www.nuget.org/packages/Microsoft.AspNetCore.Datasync.InMemory
+[Microsoft.AspNetCore.Datasync.LiteDb]: https://www.nuget.org/packages/Microsoft.AspNetCore.Datasync.LiteDb
+[Microsoft.AspNetCore.Datasync.Automapper]: https://www.nuget.org/packages/Microsoft.AspNetCore.Datasync.Automapper
 

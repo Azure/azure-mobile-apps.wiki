@@ -28,6 +28,7 @@ To enable data sync services, you need to add the following NuGet libraries:
 * [Microsoft.AspNetCore.Datasync]
 * [Microsoft.AspNetCore.Datasync.EFCore] for Entity Framework Core based tables.
 * [Microsoft.AspNetCore.Datasync.InMemory] for in-memory tables.
+* [Microsoft.AspNetCore.Datasync.LiteDb] for LiteDb-based tables.
 
 Modify the `Program.cs` file.  Add the following line under all other service definitions:
 
@@ -168,6 +169,25 @@ public class ModelController : TableController<Model>
     }
 }
 ```
+
+### Using Automapper with a table controller
+
+[Automapper](https://docs.automapper.org/) allows you to create mappings between an entity stored in a database and a data transfer object (DTO) for transmission (over the wire).  Set up Automapper as normal (including configuring dependency injection).  You can then create an auto-mapped table
+controller like this:
+
+``` csharp
+[Route("tables/[controller]")]
+public class ModelController : TableController<ModelDto>
+{
+    public ModelController(IMapper mapper, AppDbContext context) : base()
+    {
+        var modelRepository = new EntityTableRepository<Model>(context);
+        Repository = new MappedTableRepository<Model, ModelDto>(mapper, modelRepository);
+    }
+}
+```
+
+Not all mapping options can be supported, as the expression generated must be interpreted by a LINQ provider.  See [the Automapper documentation](https://docs.automapper.org/en/stable/Queryable-Extensions.html#supported-mapping-options) for more information.
 
 ## Configure table controller options
 

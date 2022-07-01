@@ -169,8 +169,7 @@ public class ModelController : TableController<Model>
 
 ### Using Automapper with a table controller
 
-[Automapper](https://docs.automapper.org/) allows you to create mappings between an entity stored in a database and a data transfer object (DTO) for transmission (over the wire).  Set up Automapper as normal (including configuring dependency injection).  You can then create an auto-mapped table
-controller like this:
+[Automapper](https://docs.automapper.org/) allows you to create mappings between an entity stored in a database and a data transfer object (DTO) for transmission (over the wire).  Set up Automapper as normal (including configuring dependency injection).  Both your entity model and your DTO must inherit from the same `ITableData` implementation. You can then create an automapped table controller like this:
 
 ``` csharp
 [Route("tables/[controller]")]

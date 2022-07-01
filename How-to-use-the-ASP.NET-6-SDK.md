@@ -2,17 +2,6 @@
 
 This article shows you how to configure and use the ASP.NET 6 backend server SDK to produce a data sync server.
 
-## Supported platforms
-
-The ASP.NET backend server supports ASP.NET 6.0.
-
-Database servers must meet the following criteria:
-
-* Supported by [Entity Framework Core][5].
-* `DateTimeOffset` support with ms accuracy.
-
-Currently, all databases supported by Entity Framework Core except SQLite can be used "out of the box".  SQLite needs work to handle ms accuracy.
-
 ## Create a new data sync server
 
 A data sync server uses the normal ASP.NET6 mechanisms for creating the server.  It consists of three steps:
@@ -49,6 +38,13 @@ dotnet new datasync-server
 The template includes a sample model and controller.
 
 ## Create a table controller for a SQL table
+
+Database servers must meet the following criteria:
+
+* Supported by [Entity Framework Core][5].
+* `DateTimeOffset` support with ms accuracy.
+
+Currently, all databases supported by Entity Framework Core except SQLite can be used "out of the box".  SQLite needs work to handle ms accuracy.
 
 The default repository uses Entity Framework Core. Creating a table controller is a three-step process:
 

@@ -72,11 +72,30 @@ public class TodoItem : EntityTableData
 }
 ```
 
-The `ITableData` (which is implemented by `EntityTableData`) provides the ID of the record, together with extra properties for handling data sync services:
+If you are using Cosmos DB, then inherit from `ETagEntityTableData` instead:
+
+``` csharp
+public class TodoItem : ETagEntityTableData
+{
+    /// <summary>
+    /// Text of the Todo Item
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Is the item complete?
+    /// </summary>
+    public bool Complete { get; set; }
+}
+```
+
+The `ITableData` (which is implemented by `EntityTableData` and `ETagEntityTableData`) provides the ID of the record, together with extra properties for handling data sync services:
 
 * `UpdatedAt` (`DateTimeOffset?`) provides the date that the record was last updated.
 * `Version` (`byte[]`) provides an opaque value that changes on every write.
 * `Deleted` (`bool`) is true if the record has been deleted but not yet purged.
+
+In addition, the `ETagEntityTableData` class provides `EntityTag`, which is used by Cosmos DB as the `_etag` field for concurrency checks.
 
 Do not change these properties in your code.  They are maintained by the repository.
 
@@ -94,6 +113,18 @@ public class AppDbContext : DbContext
     public DbSet<TodoItem> TodoItems { get; set; }
 }
 ```
+
+If implementing a Cosmos DB provider, add the following method to the class:
+
+``` csharp
+protected void OnModelCreating(ModelBuilder builder)
+{
+  builder.Entity<TodoItem>().Property(t => t.EntityTag).IsETagConcurrency();
+  base.OnModelCreating(builder);
+}
+```
+
+Add a line to set the `IsETagConcurrency()` flag for each table stored in Cosmos DB and exposed via the datasync service.
 
 ### Create a table controller
 
